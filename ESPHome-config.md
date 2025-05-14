@@ -1,3 +1,4 @@
+Replace all values with ###SOMETHING####
 ```yaml
 esphome:
   name: growatt
@@ -13,11 +14,11 @@ logger:
 # Enable Home Assistant API
 api:
   encryption:
-    key: "CKNNHEmN1BWD7FFN7Id5W/5rlYUhP/91qJbFrH1guMk="
+    key: ###YOURAPIKEY###
 
 ota:
   - platform: esphome
-    password: "6453ef7608fac3cb4c2992db457bd4f3"
+    password: ###YOURPASSWORD###
 
 wifi:
   ssid: !secret wifi_ssid
@@ -26,7 +27,7 @@ wifi:
   # Enable fallback hotspot (captive portal) in case wifi connection fails
   ap:
     ssid: "Growatt Fallback Hotspot"
-    password: "2xz7cuXzO9Em"
+    password: ###WIFIPASSWORD###
 
 captive_portal:
 
