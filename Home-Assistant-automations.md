@@ -1,6 +1,7 @@
 Add 2 automations:
 
 # GbbOptimizer - MQTT Publish
+Edit the payload to suit your needs for your energy configuration in home assistant
 ```yaml
 alias: GbbOptimizer - MQTT Publish
 description: Send every-minute energy stats to GbbOptimizer via MQTT
