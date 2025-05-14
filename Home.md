@@ -1,1 +1,1 @@
-Instructions for adding a Growatt SPH3600 in Home Assistant and using GbbOptimizer to control the charge and energy forecast
+Instructions for adding a Growatt SPH3600 in Home Assistant and using GbbOptimizer to control the charge and energy forecast. There might be more Growatt inverters be compatible, but I cannot test that as I only have the SPH3600.
