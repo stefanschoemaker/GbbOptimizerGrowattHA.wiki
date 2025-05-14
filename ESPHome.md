@@ -1,3 +1,11 @@
+# Hardware
+Use this guide to connect to the inverter:
+https://github.com/klatremis/esphome-for-growatt#wiring-of-generic-esp32--ttl-module
+
+I had success using this RS485 adapter:
+https://www.amazon.nl/dp/B09VGJCJKQ
+
+# ESPHOME Config
 Replace all values with ###SOMETHING####
 ```yaml
 esphome:
