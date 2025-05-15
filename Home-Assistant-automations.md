@@ -42,50 +42,54 @@ actions:
           - condition: template
             value_template: "{{ trigger.payload_json['Operation'] == 'Normal' }}"
         sequence:
-          - type: turn_off
-            device_id: d6941af6e53509f79ee3e5e1d2f73ba0
-            entity_id: 4a126bc84d7dfe61dac87f643ba967ab
-            domain: switch
-          - type: turn_off
-            device_id: d6941af6e53509f79ee3e5e1d2f73ba0
-            entity_id: 20dedde889c0ca1df78acf21a6f210ac
-            domain: switch
+          - action: switch.turn_off
+            target:
+              entity_id: switch.growatt_omvormer_battery_first_mode
+            data: {}
+          - action: switch.turn_off
+            target:
+              entity_id: switch.growatt_omvormer_grid_first_mode
+            data: {}
         alias: Mode Normal
       - conditions:
           - condition: template
             value_template: "{{ trigger.payload_json['Operation'] == 'Discharge' }}"
         sequence:
-          - type: turn_on
-            device_id: d6941af6e53509f79ee3e5e1d2f73ba0
-            entity_id: 20dedde889c0ca1df78acf21a6f210ac
-            domain: switch
+          - action: switch.turn_on
+            metadata: {}
+            data: {}
+            target:
+              entity_id: switch.growatt_omvormer_grid_first_mode
         alias: Mode Discharge
       - conditions:
           - condition: template
             value_template: "{{ trigger.payload_json['Operation'] == 'DisableCharge' }}"
         sequence:
-          - device_id: d6941af6e53509f79ee3e5e1d2f73ba0
-            domain: select
-            entity_id: eaa000ef73b3b4ed7853367aa26e360e
-            type: select_option
-            option: Disabled
-          - type: turn_off
-            device_id: d6941af6e53509f79ee3e5e1d2f73ba0
-            entity_id: 4a126bc84d7dfe61dac87f643ba967ab
-            domain: switch
+          - action: select.select_option
+            target:
+              entity_id: select.growatt_omvormer_ac_charging
+            data:
+              option: Disabled
+          - action: switch.turn_off
+            metadata: {}
+            data: {}
+            target:
+              entity_id: switch.growatt_omvormer_battery_first_mode
         alias: Disable Charge from grid
       - conditions:
           - condition: template
             value_template: "{{ trigger.payload_json['Operation'] == 'Charge' }}"
         sequence:
-          - type: turn_on
-            device_id: d6941af6e53509f79ee3e5e1d2f73ba0
-            entity_id: 4a126bc84d7dfe61dac87f643ba967ab
-            domain: switch
-          - device_id: d6941af6e53509f79ee3e5e1d2f73ba0
-            domain: select
-            entity_id: eaa000ef73b3b4ed7853367aa26e360e
-            type: select_option
-            option: Enabled
+          - action: switch.turn_on
+            metadata: {}
+            data: {}
+            target:
+              entity_id: switch.growatt_omvormer_battery_first_mode
+          - action: select.select_option
+            target:
+              entity_id: select.growatt_omvormer_ac_charging
+            data:
+              option: Enabled
         alias: Charge From Grid
+    enabled: true
 ```
